@@ -1,3 +1,12 @@
-export default function HomePage() {
-  return <div className="text-3xl">Home page</div>;
-}
+import Link from 'next/link';
+
+const HomePage = () => {
+  return (
+    <div>
+      <h1 className="text-3xl">Home page</h1>
+      <Link href={'/properties'}>Go To Properties</Link>
+    </div>
+  );
+};
+
+export default HomePage;
