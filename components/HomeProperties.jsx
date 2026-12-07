@@ -1,9 +1,16 @@
-import properties from '@/properties.json';
 import Link from 'next/link';
+import connectDB from '@/config/database';
+import Property from '@/models/Property';
 import PropertyCard from '@/components/PropertyCard';
 
-const HomeProperties = () => {
-  const recentProperties = properties.slice(0, 3);
+const HomeProperties = async () => {
+  await connectDB();
+
+  // Get the 3 latest properties
+  const recentProperties = await Property.find({})
+    .sort({ createdAt: -1 })
+    .limit(3)
+    .lean();
 
   return (
     <>
