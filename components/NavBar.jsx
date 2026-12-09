@@ -15,7 +15,6 @@ const NavBar = () => {
 
   const pathname = usePathname();
   const { data: session } = useSession();
-  console.log(session);
 
   const profileImage = session?.user?.image;
 
@@ -35,7 +34,6 @@ const NavBar = () => {
   useEffect(() => {
     const setAuthProviders = async () => {
       const res = await getProviders();
-      console.log(res);
       setProviders(res);
     };
 
