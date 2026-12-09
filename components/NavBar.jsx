@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { getProviders, signIn, useSession } from 'next-auth/react';
+import { getProviders, signIn, signOut, useSession } from 'next-auth/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaGoogle } from 'react-icons/fa';
@@ -25,6 +25,11 @@ const NavBar = () => {
 
   const toggleProfileMenu = () => {
     setIsProfileMenuOpen((prev) => !prev);
+  };
+
+  const handleSignOut = () => {
+    setIsProfileMenuOpen(false);
+    signOut();
   };
 
   useEffect(() => {
@@ -216,6 +221,7 @@ const NavBar = () => {
                       role="menuitem"
                       tabIndex="-1"
                       id="user-menu-item-2"
+                      onClick={handleSignOut}
                     >
                       Sign Out
                     </button>
