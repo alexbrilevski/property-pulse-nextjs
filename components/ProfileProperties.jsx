@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { toast } from 'react-toastify';
 import deleteProperty from '@/app/actions/deleteProperty';
 
 const ProfileProperties = ({ properties: initProperties }) => {
@@ -17,6 +18,8 @@ const ProfileProperties = ({ properties: initProperties }) => {
     setProperties((prevProperties) =>
       prevProperties.filter((property) => property._id !== propertyId),
     );
+
+    toast.success('Property deleted successfully');
   };
 
   return properties.map((property) => (
