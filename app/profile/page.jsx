@@ -1,6 +1,7 @@
 import connectDB from '@/config/database';
 import { getSessionUser } from '@/utils/getSessionUser';
 import Property from '@/models/Property';
+import { convertToSerializeableObject } from '@/utils/convertToObject';
 import Image from 'next/image';
 import profileDefault from '@/assets/images/profile.png';
 import ProfileProperties from '@/components/ProfileProperties';
@@ -15,7 +16,8 @@ const ProfilePage = async () => {
     throw new Error('User Id is required');
   }
 
-  const properties = await Property.find({ owner: userId }).lean();
+  const propertyDocs = await Property.find({ owner: userId }).lean();
+  const properties = propertyDocs.map(convertToSerializeableObject);
 
   return (
     <section className="bg-blue-50">
