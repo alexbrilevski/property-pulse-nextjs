@@ -26,6 +26,10 @@ const NavBar = () => {
     setIsProfileMenuOpen((prev) => !prev);
   };
 
+  const handleDropdownLinkClick = () => {
+    setIsProfileMenuOpen(false);
+  };
+
   const handleSignOut = () => {
     setIsProfileMenuOpen(false);
     signOut();
@@ -202,6 +206,7 @@ const NavBar = () => {
                       role="menuitem"
                       tabIndex="-1"
                       id="user-menu-item-0"
+                      onClick={handleDropdownLinkClick}
                     >
                       Your Profile
                     </Link>
@@ -211,6 +216,7 @@ const NavBar = () => {
                       role="menuitem"
                       tabIndex="-1"
                       id="user-menu-item-2"
+                      onClick={handleDropdownLinkClick}
                     >
                       Saved Properties
                     </Link>
