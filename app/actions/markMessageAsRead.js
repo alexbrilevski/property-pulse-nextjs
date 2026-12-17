@@ -28,9 +28,9 @@ async function markMessageAsRead(messageId) {
 
   message.read = !message.read;
 
-  revalidatePath('/messages', 'page');
-
   await message.save();
+
+  revalidatePath('/messages', 'page');
 
   return message.read;
 }
