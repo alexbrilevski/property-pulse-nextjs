@@ -1,4 +1,5 @@
 import AuthProvider from '@/components/AuthProvider';
+import { GlobalContextProvider } from '@/context/GlobalContext';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 import { ToastContainer } from 'react-toastify';
@@ -13,14 +14,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <AuthProvider>
-      <html>
-        <body>
-          <NavBar />
-          <main>{children}</main>
-          <Footer />
-          <ToastContainer />
-        </body>
-      </html>
+      <GlobalContextProvider>
+        <html>
+          <body>
+            <NavBar />
+            <main>{children}</main>
+            <Footer />
+            <ToastContainer />
+          </body>
+        </html>
+      </GlobalContextProvider>
     </AuthProvider>
   );
 }
